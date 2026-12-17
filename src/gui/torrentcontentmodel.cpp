@@ -299,7 +299,7 @@ bool TorrentContentModel::setData(const QModelIndex &index, const QVariant &valu
         case TorrentContentModelItem::COL_NAME:
             {
                 const QString currentName = item->name();
-                const QString newName = value.toString().trimmed();
+                const QString newName = Utils::Fs::toValidFileName(value.toString(), {});
 
                 if (currentName != newName)
                 {
